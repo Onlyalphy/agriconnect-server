@@ -22,7 +22,11 @@ const PORT = process.env.PORT || 5000;
 
 // --- 1. Middleware ---
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: [
+    'http://localhost:5173',
+    'https://agriconnect-client-4vxu-git-main-onlyalphys-projects.vercel.app',
+    'https://agriconnect-client.vercel.app', // production domain
+  ],
   credentials: true,
 }));
 app.use(express.json());
